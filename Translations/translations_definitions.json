@@ -210,6 +210,20 @@
       "description": "Shown when button locking is disabled."
     },
     {
+      "id": "SettingBooleanOnChar",
+      "include": ["HS01_MINIMAL_UI"],
+      "len": 1,
+      "default": "+",
+      "description": "Shown when a boolean setting is enabled."
+    },
+    {
+      "id": "SettingBooleanOffChar",
+      "include": ["HS01_MINIMAL_UI"],
+      "len": 1,
+      "default": "-",
+      "description": "Shown when a boolean setting is disabled."
+    },
+    {
       "id": "SettingLockBoostChar",
       "len": 1,
       "default": "B",

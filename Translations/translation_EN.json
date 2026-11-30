@@ -102,6 +102,8 @@
     "SettingStartSleepChar": "Z",
     "SettingStartSleepOffChar": "R",
     "SettingLockDisabledChar": "X",
+    "SettingBooleanOnChar": "+",
+    "SettingBooleanOffChar": "-",
     "SettingLockBoostChar": "B",
     "SettingLockFullChar": "F",
     "SettingBLEOnChar": "+",

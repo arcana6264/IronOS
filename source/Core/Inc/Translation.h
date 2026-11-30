@@ -166,6 +166,8 @@ struct TranslationIndexTable {
   uint16_t SettingStartSleepChar;
   uint16_t SettingStartSleepOffChar;
   uint16_t SettingLockDisabledChar;
+  uint16_t SettingBooleanOnChar;
+  uint16_t SettingBooleanOffChar;
   uint16_t SettingLockBoostChar;
   uint16_t SettingLockFullChar;
   uint16_t SettingBLEOnChar;
