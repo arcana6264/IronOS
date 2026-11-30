@@ -101,6 +101,7 @@
     "SettingStartSolderingChar": "S",
     "SettingStartSleepChar": "Z",
     "SettingStartSleepOffChar": "R",
+    "SettingLockDisabledChar": "X",
     "SettingLockBoostChar": "B",
     "SettingLockFullChar": "F",
     "SettingBLEOnChar": "+",

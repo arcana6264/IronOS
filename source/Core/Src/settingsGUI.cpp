@@ -718,7 +718,11 @@ static void displayTempChangeLongStep(void) { OLED::printNumber(getSettingValue(
 static void displayLockingMode(void) {
   switch (getSettingValue(SettingsOptions::LockingMode)) {
   case lockingMode_t::DISABLED:
+#ifdef HS01_MINIMAL_UI
+    printValue(translatedString(Tr->SettingLockDisabledChar));
+#else
     OLED::drawUnavailableIcon();
+#endif
     break;
   case lockingMode_t::BOOST:
     printValue(translatedString(Tr->SettingLockBoostChar));
