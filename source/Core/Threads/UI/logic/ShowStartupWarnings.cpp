@@ -111,7 +111,11 @@ OperatingMode showWarnings(const ButtonState buttons, guiContext *cxt) {
     break;
   default:
     // We are off the end, warnings done
+#ifdef HS01_MINIMAL_UI
+    return OperatingMode::Start;
+#else
     return OperatingMode::StartupLogo;
+#endif
   }
 
   return OperatingMode::StartupWarnings; // Stay in warnings

@@ -1,7 +1,6 @@
 // BSP mapping functions
 
 #include "BSP.h"
-#include "BootLogo.h"
 #include "I2C_Wrapper.hpp"
 #include "IRQ.h"
 #include "Pins.h"
@@ -72,5 +71,3 @@ bool isTipShorted() { return false; }
 
 uint16_t getTipThermalMass() { return TIP_THERMAL_MASS; }
 uint16_t getTipInertia() { return TIP_THERMAL_MASS; }
-
-void showBootLogo(void) { BootLogo::handleShowingLogo((uint8_t *)FLASH_LOGOADDR); }

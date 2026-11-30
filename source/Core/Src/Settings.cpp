@@ -102,6 +102,14 @@ bool sanitiseSettings() {
     }
     systemSettings.length = (int)SettingsOptions::SettingsOptionsLength;
   }
+#ifdef HS01_MINIMAL_UI
+  // Keep devices that previously waited in a reduced-temperature mode from starting at full temperature.
+  const auto autoStart = systemSettings.settingsValues[SettingsOptions::AutoStartMode];
+  if (autoStart == autoStartMode_t::SLEEP || autoStart == autoStartMode_t::ZERO) {
+    systemSettings.settingsValues[SettingsOptions::AutoStartMode] = autoStartMode_t::NO;
+    dirty = true;
+  }
+#endif
   for (int i = 0; i < (int)SettingsOptions::SettingsOptionsLength; i++) {
     // Check min max for all settings, if outside the range, move to default
     if (systemSettings.settingsValues[i] < settingsConstants[i].min || systemSettings.settingsValues[i] > settingsConstants[i].max) {

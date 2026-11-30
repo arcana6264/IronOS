@@ -29,7 +29,11 @@ extern "C" {
 #endif
 
 enum class OperatingMode {
+#ifdef HS01_MINIMAL_UI
+  Start              = 10, // Startup checks are complete
+#else
   StartupLogo        = 10, // Showing the startup logo
+#endif
   CJCCalibration     = 11, // Cold Junction Calibration
   StartupWarnings    = 12, // Startup checks and warnings
   InitialisationDone = 13, // Special state we use just before we to home screen at first startup. Allows jumping to extra startup states

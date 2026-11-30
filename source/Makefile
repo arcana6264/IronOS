@@ -367,6 +367,10 @@ SOURCE_CPP:=$(shell find ${THREADS_DIR}      -type f -name '*.cpp') \
             $(shell find ${MIDDLEWARES_DIR}  -type f -name '*.cpp')
 
 
+ifeq ($(model),HS01)
+SOURCE_CPP := $(filter-out %/BootLogo.cpp %/Sleep.cpp %/getSleepTimeout.cpp %/getHallEffectSleepTimeout.cpp %/shouldDeviceSleep.cpp %/shouldDeviceShutdown.cpp %/printSleepCountdown.cpp,$(SOURCE_CPP))
+endif
+
 S_SRCS:=$(shell find $(DEVICE_BSP_DIR) -type f -name '*.S')
 
 

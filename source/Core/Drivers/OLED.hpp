@@ -87,7 +87,10 @@ public:
   // Draw the buffer out to the LCD if any content has changed.
   // (see OLED.cpp: OLED_I2C_PER_BYTE_TRANSFERS selects between the per-byte
   // command path some panels need and the shared bulk Transmit() path)
-  static void refresh();
+  static void refresh(bool force = false);
+#ifdef HS01_MINIMAL_UI
+  static void shiftFrame(bool right, bool down);
+#endif
   static void setDisplayState(DisplayState state);
 
   // Set the rotation for the screen

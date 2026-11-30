@@ -36,21 +36,20 @@ static void printShortDescription(SettingsItemIndex settingsItemIndex, uint16_t 
 // Render a menu, based on the position given
 // This will either draw the menu item, or the help text depending on how long its been since button press
 void render_menu(const menuitem *item, guiContext *cxt) {
-  // If recent interaction or not help text draw the entry
-  if ((xTaskGetTickCount() - lastButtonTime < HELP_TEXT_TIMEOUT_TICKS) || item->description == 0) {
-
-    if (item->shortDescriptionSize > 0) {
-      printShortDescription(item->shortDescriptionIndex, item->shortDescriptionSize);
-    }
-    item->draw();
-  } else {
-
-    uint16_t *isRenderingHelp = &(cxt->scratch_state.state6);
-    *isRenderingHelp          = 1;
-    // Draw description
-    const char *description = translatedString(Tr->SettingsDescriptions[item->description - 1]);
+#ifndef HS01_MINIMAL_UI
+  if ((xTaskGetTickCount() - lastButtonTime >= HELP_TEXT_TIMEOUT_TICKS) && item->description != 0) {
+    cxt->scratch_state.state6 = 1;
+    const char *description  = translatedString(Tr->SettingsDescriptions[item->description - 1]);
     drawScrollingText(description, (xTaskGetTickCount() - lastButtonTime) - HELP_TEXT_TIMEOUT_TICKS);
+    return;
   }
+#else
+  (void)cxt;
+#endif
+  if (item->shortDescriptionSize > 0) {
+    printShortDescription(item->shortDescriptionIndex, item->shortDescriptionSize);
+  }
+  item->draw();
 }
 
 uint16_t getMenuLength(const menuitem *menu, const uint16_t stop) {
@@ -166,6 +165,7 @@ OperatingMode gui_SettingsMenu(const ButtonState buttons, guiContext *cxt) {
 
     uint16_t position = (OLED_HEIGHT * (uint16_t)currentVirtualPosition) / *currentMenuLength;
 
+#ifndef HS01_MINIMAL_UI
     bool showScrollbar = true;
 
     // Store if its the last option for this setting
@@ -185,6 +185,9 @@ OperatingMode gui_SettingsMenu(const ButtonState buttons, guiContext *cxt) {
     if (showScrollbar) {
       OLED::drawScrollIndicator((uint8_t)position, indicatorHeight);
     }
+#else
+    OLED::drawScrollIndicator((uint8_t)position, indicatorHeight);
+#endif
   }
 
   // Now handle user button input

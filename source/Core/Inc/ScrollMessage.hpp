@@ -1,6 +1,7 @@
 #ifndef SCROLL_MESSAGE_HPP_
 #define SCROLL_MESSAGE_HPP_
 
+#include "configuration.h"
 #include "portmacro.h"
 #include <stdint.h>
 /**
@@ -19,6 +20,10 @@
  * is in its initial state or `reset()` has been called.
  * @param currentTick The current tick as returned by `xTaskGetTickCount()` offset to 0 at start of scrolling.
  */
+#ifdef HS01_MINIMAL_UI
+void drawStaticMessage(const char *message);
+#else
 void drawScrollingText(const char *message, TickType_t currentTickOffset);
+#endif
 
 #endif /* SCROLL_MESSAGE_HPP_ */

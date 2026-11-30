@@ -87,7 +87,9 @@ This is the "on device help text".
 ### Setting: {name}
 
 {desc}
-
+"""
+        if "HS01_MINIMAL_UI" not in menu.get("include", []):
+            section += f"""
 On device help text:
 
 {on_device_desc}

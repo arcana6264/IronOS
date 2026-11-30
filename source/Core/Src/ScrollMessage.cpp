@@ -3,6 +3,12 @@
 #include "Settings.h"
 #include "configuration.h"
 
+#ifdef HS01_MINIMAL_UI
+void drawStaticMessage(const char *message) {
+  OLED::clearScreen();
+  OLED::printWholeScreen(message);
+}
+#else
 /**
  * Counts the number of chars in the string excluding the null terminator.
  * This is a custom version of `strlen` which takes into account our custom
@@ -83,3 +89,4 @@ void drawScrollingText(const char *message, TickType_t currentTickOffset) {
   OLED::print(message, FontStyle::LARGE);
 #endif
 }
+#endif

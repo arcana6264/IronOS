@@ -27,6 +27,10 @@ bool sanitiseSettings();
 #endif /* POW_QC_20V */
 
 
+#ifndef AUTO_START_MODE_MAX
+#define AUTO_START_MODE_MAX 3
+#endif
+
 const SettingConstants settingsConstants[(int)SettingsOptions::SettingsOptionsLength] = {
     //{                   min,                               max,         increment,                      default}
 $SETTINGSTABLE

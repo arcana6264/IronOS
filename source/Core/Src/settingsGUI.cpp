@@ -31,6 +31,7 @@ static void displayPDNegTimeout(void);
 static void displayUSBPDMode(void);
 #endif /* POW_PD */
 
+#ifndef HS01_MINIMAL_UI
 static void displaySensitivity(void);
 static void displayShutdownTime(void);
 static bool showSleepOptions(void);
@@ -41,11 +42,14 @@ static void displaySleepTemp(void);
 static void displaySleepTime(void);
 #endif /* *not* NO_SLEEP_MODE */
 
+#endif
 static void setTempF(void);
 static void displayTempF(void);
+#ifndef HS01_MINIMAL_UI
 static void displayAdvancedSolderingScreens(void);
 static void displayAdvancedIDLEScreens(void);
 static void displayScrollSpeed(void);
+#endif
 static void displayReverseButtonTempChangeEnabled(void);
 static void displayReverseButtonSettings(void);
 static void displayPowerLimit(void);
@@ -98,7 +102,9 @@ static bool showProfilePhase5Options(void);
 
 static void displayAutomaticStartMode(void);
 static void displayLockingMode(void);
+#ifndef HS01_MINIMAL_UI
 static void displayCoolingBlinkEnabled(void);
+#endif
 static void setResetSettings(void);
 static void setCalibrate(void);
 static void displayCalibrate(void);
@@ -107,15 +113,23 @@ static void setCalibrateVIN(void);
 static void displayTempChangeShortStep(void);
 static void displayTempChangeLongStep(void);
 static void displayPowerPulse(void);
+#ifndef HS01_MINIMAL_UI
 static bool displayAnimationOptions(void);
 static void displayAnimationSpeed(void);
 static void displayAnimationLoop(void);
+#endif
 static void displayPowerPulseWait(void);
 static bool showPowerPulseOptions(void);
 static void displayPowerPulseDuration(void);
+#ifdef HS01_MINIMAL_UI
+static void displayDimTime(void);
+static void displayOffTime(void);
+#endif
 static void displayBrightnessLevel(void);
 static void displayInvertColor(void);
+#ifndef HS01_MINIMAL_UI
 static void displayLogoTime(void);
+#endif
 
 #ifdef HALL_SENSOR
 static void displayHallEffect(void);
@@ -156,7 +170,9 @@ static void displayPowerMenu(void);
 #endif /* POW_DC or POW_QC or POW_PD or POD_PD_EXT 2*/
 
 static void displaySolderingMenu(void);
+#ifndef HS01_MINIMAL_UI
 static void displayPowerSavingMenu(void);
+#endif
 static void displayUIMenu(void);
 static void displayAdvancedMenu(void);
 
@@ -251,14 +267,18 @@ const menuitem rootSettingsMenu[] {
 #endif
   /* Soldering */
   {0, nullptr, displaySolderingMenu, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0},
+#ifndef HS01_MINIMAL_UI
   /* Sleep Options Menu */
   {0, nullptr, displayPowerSavingMenu, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0},
+#endif
   /* UI Menu */
   {0, nullptr, displayUIMenu, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0},
   /* Advanced Menu */
   {0, nullptr, displayAdvancedMenu, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0},
+#ifndef HS01_MINIMAL_UI
   /* Language Switch */
   {0, settings_setLanguageSwitch, settings_displayLanguageSwitch, settings_showLanguageSwitch, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0},
+#endif
   /* vvvv end of menu marker. DO NOT REMOVE vvvv */
   {0, nullptr, nullptr, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0}
   /* ^^^^ end of menu marker. DO NOT REMOVE ^^^^ */
@@ -367,6 +387,7 @@ const menuitem solderingMenu[] = {
   /* ^^^^ end of menu marker. DO NOT REMOVE ^^^^ */
 };
 
+#ifndef HS01_MINIMAL_UI
 const menuitem PowerSavingMenu[] = {
   /*
    *  Motion Sensitivity
@@ -396,6 +417,7 @@ const menuitem PowerSavingMenu[] = {
   /* ^^^^ end of menu marker. DO NOT REMOVE ^^^^ */
 };
 
+#endif
 const menuitem UIMenu[] = {
   /*
    *  Temperature Unit
@@ -417,8 +439,10 @@ const menuitem UIMenu[] = {
   /* Display Rotation */
   {SETTINGS_DESC(SettingsItemIndex::DisplayRotation), setDisplayRotation, displayDisplayRotation, nullptr, SettingsOptions::OrientationMode, SettingsItemIndex::DisplayRotation, 7},
 #endif /* *not* NO_DISPLAY_ROTATE */
+#ifndef HS01_MINIMAL_UI
   /* Cooling blink warning */
   {SETTINGS_DESC(SettingsItemIndex::CooldownBlink), nullptr, displayCoolingBlinkEnabled, nullptr, SettingsOptions::CoolingTempBlink, SettingsItemIndex::CooldownBlink, 7},
+#endif
 #ifdef BUZZER_SETTING
   /* Buzzer on/off */
   {SETTINGS_DESC(SettingsItemIndex::BuzzerEnabled), nullptr, displayBuzzerEnabled, nullptr, SettingsOptions::BuzzerEnabled, SettingsItemIndex::BuzzerEnabled, 7},
@@ -427,26 +451,36 @@ const menuitem UIMenu[] = {
   /* Status LED mode */
   {SETTINGS_DESC(SettingsItemIndex::LEDMode), nullptr, displayLEDMode, nullptr, SettingsOptions::LEDMode, SettingsItemIndex::LEDMode, 7},
 #endif /* STATUS_LED_SETTING */
+#ifndef HS01_MINIMAL_UI
   /* Scroll Speed for descriptions */
   {SETTINGS_DESC(SettingsItemIndex::ScrollingSpeed), nullptr, displayScrollSpeed, nullptr, SettingsOptions::DescriptionScrollSpeed, SettingsItemIndex::ScrollingSpeed, 7},
+#endif
   /* Reverse Temp change buttons +/- */
   {SETTINGS_DESC(SettingsItemIndex::ReverseButtonTempChange), nullptr, displayReverseButtonTempChangeEnabled, nullptr, SettingsOptions::ReverseButtonTempChangeEnabled, SettingsItemIndex::ReverseButtonTempChange, 7},
   /* Reverse Settings menu buttons A/B */
   {SETTINGS_DESC(SettingsItemIndex::ReverseButtonSettings), nullptr, displayReverseButtonSettings, nullptr, SettingsOptions::ReverseButtonSettings, SettingsItemIndex::ReverseButtonSettings, 7},
+#ifndef HS01_MINIMAL_UI
   /* Animation Speed adjustment */
   {SETTINGS_DESC(SettingsItemIndex::AnimSpeed), nullptr, displayAnimationSpeed, nullptr, SettingsOptions::AnimationSpeed, SettingsItemIndex::AnimSpeed, 7},
   /* Animation Loop switch */
   {SETTINGS_DESC(SettingsItemIndex::AnimLoop), nullptr, displayAnimationLoop, displayAnimationOptions, SettingsOptions::AnimationLoop, SettingsItemIndex::AnimLoop, 7},
+#endif
+#ifdef HS01_MINIMAL_UI
+  {0, nullptr, displayDimTime, nullptr, SettingsOptions::DisplayDimTime, SettingsItemIndex::DisplayDimTime, 6},
+  {0, nullptr, displayOffTime, nullptr, SettingsOptions::DisplayOffTime, SettingsItemIndex::DisplayOffTime, 6},
+#endif
   /* Brightness Level */
   {SETTINGS_DESC(SettingsItemIndex::Brightness), nullptr, displayBrightnessLevel, nullptr, SettingsOptions::OLEDBrightness, SettingsItemIndex::Brightness, 7},
   /* Invert screen colour */
   {SETTINGS_DESC(SettingsItemIndex::ColourInversion), nullptr, displayInvertColor, nullptr, SettingsOptions::OLEDInversion, SettingsItemIndex::ColourInversion, 7},
+#ifndef HS01_MINIMAL_UI
   /* Set logo duration */
   {SETTINGS_DESC(SettingsItemIndex::LOGOTime), nullptr, displayLogoTime, nullptr, SettingsOptions::LOGOTime, SettingsItemIndex::LOGOTime, 6},
   /* Advanced idle screen */
   {SETTINGS_DESC(SettingsItemIndex::AdvancedIdle), nullptr, displayAdvancedIDLEScreens, nullptr, SettingsOptions::DetailedIDLE, SettingsItemIndex::AdvancedIdle, 7},
   /* Advanced soldering screen */
   {SETTINGS_DESC(SettingsItemIndex::AdvancedSoldering), nullptr, displayAdvancedSolderingScreens, nullptr, SettingsOptions::DetailedSoldering, SettingsItemIndex::AdvancedSoldering, 7},
+#endif
   /* vvvv end of menu marker. DO NOT REMOVE vvvv */
   {0, nullptr, nullptr, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0}
   /* ^^^^ end of menu marker. DO NOT REMOVE ^^^^ */
@@ -492,7 +526,11 @@ const menuitem *subSettingsMenus[]{
 #if defined(POW_DC) || defined(POW_QC) || defined(POW_PD) || POW_PD_EXT == 2
     powerMenu,
 #endif
-    solderingMenu, PowerSavingMenu, UIMenu, advancedMenu,
+    solderingMenu,
+#ifndef HS01_MINIMAL_UI
+    PowerSavingMenu,
+#endif
+    UIMenu, advancedMenu,
 };
 /* ^^^ !!!ENABLE CLANG-FORMAT back!!! ^^^ */
 
@@ -514,9 +552,15 @@ static void printShortDescription(SettingsItemIndex settingsItemIndex, uint16_t 
 }
 
 static int userConfirmation(const char *message) {
+#ifdef HS01_MINIMAL_UI
+  drawStaticMessage(message);
+#else
   TickType_t tickStart = xTaskGetTickCount();
+#endif
   for (;;) {
+#ifndef HS01_MINIMAL_UI
     drawScrollingText(message, xTaskGetTickCount() - tickStart);
+#endif
 
     ButtonState buttons = getButtonState();
     switch (buttons) {
@@ -644,6 +688,9 @@ static void displayBoostTemp(void) {
 }
 
 static void displayAutomaticStartMode(void) {
+#ifdef HS01_MINIMAL_UI
+  OLED::drawCheckbox(getSettingValue(SettingsOptions::AutoStartMode) == autoStartMode_t::SOLDER);
+#else
   switch (getSettingValue(SettingsOptions::AutoStartMode)) {
   case autoStartMode_t::NO:
     OLED::drawUnavailableIcon();
@@ -661,6 +708,7 @@ static void displayAutomaticStartMode(void) {
     OLED::drawUnavailableIcon();
     break;
   }
+#endif
 }
 
 static void displayTempChangeShortStep(void) { OLED::printNumber(getSettingValue(SettingsOptions::TempChangeShortStep), 2, VALUE_FONT); }
@@ -734,6 +782,7 @@ static bool showProfilePhase5Options(void) { return getSettingValue(SettingsOpti
 
 #endif /* PROFILE_SUPPORT */
 
+#ifndef HS01_MINIMAL_UI
 static void displaySensitivity(void) {
   if (getSettingValue(SettingsOptions::Sensitivity)) {
     OLED::printNumber(getSettingValue(SettingsOptions::Sensitivity), 1, VALUE_FONT, false);
@@ -787,6 +836,7 @@ static void displayShutdownTime(void) {
   }
 }
 
+#endif
 #ifdef HALL_SENSOR
 static void displayHallEffect(void) {
   if (getSettingValue(SettingsOptions::HallEffectSensitivity)) {
@@ -880,7 +930,7 @@ static void setTempF(void) {
   nextSettingValue(SettingsOptions::TemperatureInF);
   setTempF(SettingsOptions::BoostTemp);
   setTempF(SettingsOptions::SolderingTemp);
-#ifndef NO_SLEEP_MODE
+#if !defined(NO_SLEEP_MODE) && !defined(HS01_MINIMAL_UI)
   setTempF(SettingsOptions::SleepTemp);
 #endif /* *not* NO_SLEEP_MODE */
 #ifdef PROFILE_SUPPORT
@@ -939,6 +989,7 @@ static void displayDisplayRotation(void) {
 
 #endif /* NO_DISPLAY_ROTATE */
 
+#ifndef HS01_MINIMAL_UI
 static void displayCoolingBlinkEnabled(void) { OLED::drawCheckbox(getSettingValue(SettingsOptions::CoolingTempBlink)); }
 
 static void displayBuzzerEnabled(void) { OLED::drawCheckbox(getSettingValue(SettingsOptions::BuzzerEnabled)); }
@@ -955,10 +1006,12 @@ static void displayLEDMode(void) {
 
 static void displayScrollSpeed(void) { printValue(translatedString((getSettingValue(SettingsOptions::DescriptionScrollSpeed)) ? Tr->SettingFastChar : Tr->SettingSlowChar)); }
 
+#endif
 static void displayReverseButtonTempChangeEnabled(void) { OLED::drawCheckbox(getSettingValue(SettingsOptions::ReverseButtonTempChangeEnabled)); }
 
 static void displayReverseButtonSettings(void) { OLED::drawCheckbox(getSettingValue(SettingsOptions::ReverseButtonSettings)); }
 
+#ifndef HS01_MINIMAL_UI
 static void displayAnimationSpeed(void) {
   switch (getSettingValue(SettingsOptions::AnimationSpeed)) {
   case settingOffSpeed_t::SLOW:
@@ -979,6 +1032,31 @@ static void displayAnimationSpeed(void) {
 static bool displayAnimationOptions(void) { return getSettingValue(SettingsOptions::AnimationSpeed) > 0; }
 static void displayAnimationLoop(void) { OLED::drawCheckbox(getSettingValue(SettingsOptions::AnimationLoop)); }
 
+#endif
+#ifdef HS01_MINIMAL_UI
+static void displayIdleTime(uint16_t value, const char *unit) {
+  if (value == 0) {
+    OLED::drawUnavailableIcon();
+  } else {
+    OLED::printNumber(value, 2, VALUE_FONT, false);
+    OLED::print(unit, VALUE_FONT);
+  }
+}
+
+static void displayDimTime(void) {
+  const uint16_t value = getSettingValue(SettingsOptions::DisplayDimTime);
+  if (value < 6) {
+    displayIdleTime(value * 10, VALUE_SYMBOL(Seconds));
+  } else {
+    displayIdleTime(value - 5, VALUE_SYMBOL(Minutes));
+  }
+}
+
+static void displayOffTime(void) {
+  displayIdleTime(getSettingValue(SettingsOptions::DisplayOffTime), VALUE_SYMBOL(Minutes));
+}
+#endif
+
 static void displayBrightnessLevel(void) {
   OLED::printNumber((getSettingValue(SettingsOptions::OLEDBrightness) / BRIGHTNESS_STEP + 1), 1, VALUE_FONT);
   // While not optimal to apply this here, it is _very_ convenient
@@ -991,6 +1069,7 @@ static void displayInvertColor(void) {
   OLED::setInverseDisplay(getSettingValue(SettingsOptions::OLEDInversion));
 }
 
+#ifndef HS01_MINIMAL_UI
 static void displayLogoTime(void) {
   switch (getSettingValue(SettingsOptions::LOGOTime)) {
   case logoMode_t::SKIP:
@@ -1013,6 +1092,7 @@ static void displayAdvancedIDLEScreens(void) { OLED::drawCheckbox(getSettingValu
 
 static void displayAdvancedSolderingScreens(void) { OLED::drawCheckbox(getSettingValue(SettingsOptions::DetailedSoldering)); }
 
+#endif
 #ifdef BLE_ENABLED
 static void displayBluetoothLE(void) {
   switch (getSettingValue(SettingsOptions::BluetoothLE)) {
@@ -1125,14 +1205,17 @@ static void setResetSettings(void) {
   }
 }
 
+#ifndef HS01_MINIMAL_UI
 // Indicates whether a menu transition is in progress, so that the menu icon
 // animation is paused during the transition.
 static bool animOpenState = false;
 
+#endif
 static void displayMenu(size_t index) {
   // Call into the menu
   // Draw title
   OLED::printWholeScreen(translatedString(Tr->SettingsMenuEntries[index]));
+#ifndef HS01_MINIMAL_UI
   static TickType_t menuSwitchLoopTick = 0;
   static size_t     menuCurrentIndex   = sizeof(rootSettingsMenu) + 1;
   TickType_t        step               = TICKS_100MS * 5;
@@ -1169,6 +1252,7 @@ static void displayMenu(size_t index) {
   // less 2 pixel wide scrolling indicator
 
   OLED::drawArea(OLED_WIDTH - SETTINGS_ICON_WIDTH - 2, 0, SETTINGS_ICON_WIDTH, SETTINGS_ICON_HEIGHT, (&SettingsMenuIcons[index][(SETTINGS_ICON_WIDTH * (SETTINGS_ICON_HEIGHT / 8)) * currentFrame]));
+#endif
 }
 
 #if defined(POW_DC) || defined(POW_QC) || defined(POW_PD)
@@ -1178,7 +1262,9 @@ static void displayPowerMenu(void) { displayMenu(0); }
 
 static void displaySolderingMenu(void) { displayMenu(1); }
 
+#ifndef HS01_MINIMAL_UI
 static void displayPowerSavingMenu(void) { displayMenu(2); }
+#endif
 
 static void displayUIMenu(void) { displayMenu(3); }
 

@@ -25,7 +25,9 @@ int16_t            OLED::cursor_x, OLED::cursor_y;
 bool               OLED::initDone = false;
 uint8_t            OLED::displayOffset;
 alignas(uint32_t) uint8_t OLED::screenBuffer[16 + (OLED_WIDTH * (OLED_HEIGHT / 8)) + 10]; // The data buffer
+#ifndef HS01_MINIMAL_UI
 alignas(uint32_t) uint8_t OLED::secondFrameBuffer[16 + (OLED_WIDTH * (OLED_HEIGHT / 8)) + 10];
+#endif
 uint32_t OLED::displayChecksum;
 /*
  * Setup params for the OLED screen
@@ -160,8 +162,8 @@ static void oled_bulk_write(uint32_t posx, uint32_t posy, int sizex, int sizey, 
   }
 }
 
-void OLED::refresh() {
-  if (checkDisplayBufferChecksum()) {
+void OLED::refresh(bool force) {
+  if (checkDisplayBufferChecksum() || force) {
     oled_bulk_write(0, 0, OLED_WIDTH, OLED_HEIGHT, screenBuffer + FRAMEBUFFER_START);
     // I2C is soft i2c, do not have to wait here
   }
@@ -175,8 +177,8 @@ void OLED::setDisplayState(DisplayState state) {
   }
 }
 #else
-void OLED::refresh() {
-  if (checkDisplayBufferChecksum()) {
+void OLED::refresh(bool force) {
+  if (checkDisplayBufferChecksum() || force) {
     const int len = FRAMEBUFFER_START + (OLED_WIDTH * (OLED_HEIGHT / 8));
     I2C_CLASS::Transmit(DEVICEADDR_OLED, screenBuffer, len);
     // DMA tx time is ~ 20mS Ensure after calling this you delay for at least 25ms
@@ -194,6 +196,44 @@ void OLED::setDisplayState(DisplayState state) {
   }
 }
 #endif /* OLED_I2C_PER_BYTE_TRANSFERS */
+
+#ifdef HS01_MINIMAL_UI
+void OLED::shiftFrame(bool right, bool down) {
+  constexpr uint8_t pages = OLED_HEIGHT / 8;
+  uint8_t *const frame = screenBuffer + FRAMEBUFFER_START;
+
+  // A frame with a lit edge cannot move in that direction without clipping.
+  if (right) {
+    for (uint8_t page = 0; page < pages; ++page) {
+      right &= frame[(page + 1) * OLED_WIDTH - 1] == 0;
+    }
+  }
+  if (down) {
+    for (uint8_t x = 0; x < OLED_WIDTH; ++x) {
+      down &= (frame[(pages - 1) * OLED_WIDTH + x] & 0x80) == 0;
+    }
+  }
+
+  if (right) {
+    for (uint8_t page = 0; page < pages; ++page) {
+      uint8_t *row = frame + page * OLED_WIDTH;
+      memmove(row + 1, row, OLED_WIDTH - 1);
+      row[0] = 0;
+    }
+  }
+  if (down) {
+    for (uint8_t page = pages - 1; page > 0; --page) {
+      for (uint8_t x = 0; x < OLED_WIDTH; ++x) {
+        const uint16_t pos = page * OLED_WIDTH + x;
+        frame[pos] = (frame[pos] << 1) | (frame[pos - OLED_WIDTH] >> 7);
+      }
+    }
+    for (uint8_t x = 0; x < OLED_WIDTH; ++x) {
+      frame[x] <<= 1;
+    }
+  }
+}
+#endif
 
 void OLED::initialize() {
   cursor_x = cursor_y = 0;
@@ -221,7 +261,9 @@ void OLED::initialize() {
   displayOffset = 0;
 #ifndef OLED_I2C_PER_BYTE_TRANSFERS
   memcpy(&screenBuffer[0], &REFRESH_COMMANDS[0], sizeof(REFRESH_COMMANDS));
+#ifndef HS01_MINIMAL_UI
   memcpy(&secondFrameBuffer[0], &REFRESH_COMMANDS[0], sizeof(REFRESH_COMMANDS));
+#endif
 #endif /* OLED_I2C_PER_BYTE_TRANSFERS */
 
   // Set the display to be ON once the settings block is sent and send the
@@ -243,6 +285,7 @@ void OLED::initialize() {
   initDone = true;
 }
 
+#ifndef HS01_MINIMAL_UI
 void OLED::setFramebuffer(uint8_t *buffer) {
   stripPointers[0] = &buffer[FRAMEBUFFER_START];
   stripPointers[1] = &buffer[FRAMEBUFFER_START + OLED_WIDTH];
@@ -252,6 +295,8 @@ void OLED::setFramebuffer(uint8_t *buffer) {
   stripPointers[3] = &buffer[FRAMEBUFFER_START + (3 * OLED_WIDTH)];
 #endif /* OLED_128x32 */
 }
+
+#endif
 
 /*
  * Prints a char to the screen.
@@ -375,6 +420,7 @@ void OLED::drawScrollIndicator(uint8_t y, uint8_t height) {
 #endif
 }
 
+#ifndef HS01_MINIMAL_UI
 /**
  * Masks (removes) the scrolling indicator, i.e. clears the rightmost column
  * on the screen. This operates directly on the OLED graphics RAM, as this
@@ -652,6 +698,8 @@ void OLED::transitionScrollUp(const TickType_t viewEnterTime) {
   }
 #endif
 }
+
+#endif
 
 void OLED::setRotation(bool leftHanded) {
 #ifdef OLED_FLIP

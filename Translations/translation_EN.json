@@ -68,6 +68,27 @@
     },
     "TooHotToStartProfileWarning": {
       "message": "Too hot to\nstart profile"
+    },
+    "MinimalHeatAction": {
+      "message": "Heat"
+    },
+    "MinimalMenuAction": {
+      "message": "Menu"
+    },
+    "MinimalHotStatus": {
+      "message": "Hot"
+    },
+    "MinimalNoTipStatus": {
+      "message": "No tip"
+    },
+    "MinimalSetpointLabel": {
+      "message": "Set"
+    },
+    "MinimalBoostStatus": {
+      "message": "Boost"
+    },
+    "MinimalLockStatus": {
+      "message": "Lock"
     }
   },
   "characters": {
@@ -362,6 +383,14 @@
     "LEDMode": {
       "displayText": "LEDs",
       "description": "Off, 1=status, 2=temperature, 3=power"
+    },
+    "DisplayDimTime": {
+      "displayText": "Dim step\ndelay",
+      "description": ""
+    },
+    "DisplayOffTime": {
+      "displayText": "Screen off\ndelay",
+      "description": ""
     }
   }
 }

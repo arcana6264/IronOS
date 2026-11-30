@@ -487,3 +487,11 @@ Status LED mode: off, 1 = status, 2 = tip temperature, 3 = heater power.
 On device help text:
 
 Off, 1=status, 2=temperature, 3=power
+
+### Setting: Dim step delay
+
+Time for each automatic brightness step. A button press restores full brightness, and motion restores half brightness.
+
+### Setting: Screen off delay
+
+Additional idle time after reaching quarter brightness. If timed dimming is off, this starts after the last activity.

@@ -49,7 +49,9 @@ OperatingMode handleSolderingButtons(const ButtonState buttons, guiContext *cxt)
     return OperatingMode::Soldering;
   }
 
+#ifndef HS01_MINIMAL_UI
   bool detailedView = getSettingValue(SettingsOptions::DetailedIDLE) && getSettingValue(SettingsOptions::DetailedSoldering);
+#endif
   // otherwise we are unlocked
   switch (buttons) {
   case BUTTON_NONE:
@@ -59,7 +61,9 @@ OperatingMode handleSolderingButtons(const ButtonState buttons, guiContext *cxt)
   case BUTTON_BOTH:
   /*Fall through*/
   case BUTTON_B_LONG:
+#ifndef HS01_MINIMAL_UI
     cxt->transitionMode = detailedView ? TransitionAnimation::None : TransitionAnimation::Right;
+#endif
     return OperatingMode::HomeScreen;
   case BUTTON_F_LONG:
     // if boost mode is enabled turn it on
@@ -67,10 +71,17 @@ OperatingMode handleSolderingButtons(const ButtonState buttons, guiContext *cxt)
       cxt->scratch_state.state2 = 1;
     }
     break;
+#ifdef HS01_MINIMAL_UI
+  case BUTTON_F_SHORT:
+    return OperatingMode::TemperatureAdjust;
+  case BUTTON_B_SHORT:
+    break; // Back short press is unbound so it can safely wake the screen.
+#else
   case BUTTON_F_SHORT:
   case BUTTON_B_SHORT:
     cxt->transitionMode = TransitionAnimation::Left;
     return OperatingMode::TemperatureAdjust;
+#endif
   case BUTTON_BOTH_LONG:
     if (getSettingValue(SettingsOptions::LockingMode)) {
       // Lock buttons
@@ -138,7 +149,29 @@ OperatingMode gui_solderingMode(const ButtonState buttons, guiContext *cxt) {
     setBuzzer(false);
   }
 
-  // Draw in the screen details
+#ifdef HS01_MINIMAL_UI
+  const bool boostActive = cxt->scratch_state.state2;
+  const auto setPoint    = getSettingValue(boostActive ? SettingsOptions::BoostTemp : SettingsOptions::SolderingTemp);
+  OLED::setCursor(1, 4);
+  if (isTipDisconnected()) {
+    OLED::print(translatedString(Tr->MinimalNoTipStatus), FontStyle::SMALL);
+  } else {
+    OLED::printNumber(getTipTemp(), 3, FontStyle::LARGE);
+    OLED::printSymbolDeg(FontStyle::EXTRAS);
+  }
+  OLED::setCursor(64, 0);
+  OLED::print(translatedString(Tr->MinimalSetpointLabel), FontStyle::SMALL);
+  OLED::setCursor(96, 0);
+  OLED::printNumber(setPoint, 3, FontStyle::SMALL);
+  OLED::setCursor(64, 22);
+  if (boostActive) {
+    OLED::print(translatedString(Tr->MinimalBoostStatus), FontStyle::TINY);
+  }
+  if (cxt->scratch_state.state1 >= 2) {
+    OLED::setCursor(100, 22);
+    OLED::print(translatedString(Tr->MinimalLockStatus), FontStyle::TINY);
+  }
+#else
   if (getSettingValue(SettingsOptions::DetailedSoldering)) {
     ui_draw_soldering_power_status(cxt->scratch_state.state2);
   } else {
@@ -146,12 +179,16 @@ OperatingMode gui_solderingMode(const ButtonState buttons, guiContext *cxt) {
   }
 
   bool detailedView = getSettingValue(SettingsOptions::DetailedIDLE) && getSettingValue(SettingsOptions::DetailedSoldering);
+#endif
   // Check if we should bail due to undervoltage for example
   if (checkExitSoldering()) {
     setBuzzer(false);
+#ifndef HS01_MINIMAL_UI
     cxt->transitionMode = detailedView ? TransitionAnimation::None : TransitionAnimation::Right;
+#endif
     return OperatingMode::HomeScreen;
   }
+#ifndef HS01_MINIMAL_UI
 #ifdef NO_SLEEP_MODE
 
   if (shouldShutdown()) {
@@ -164,11 +201,14 @@ OperatingMode gui_solderingMode(const ButtonState buttons, guiContext *cxt) {
   if (shouldBeSleeping()) {
     return OperatingMode::Sleeping;
   }
+#endif
 
   if (heaterThermalRunawayCounter > 8) {
     currentTempTargetDegC       = 0; // heater control off
     heaterThermalRunawayCounter = 0;
+#ifndef HS01_MINIMAL_UI
     cxt->transitionMode         = TransitionAnimation::Right;
+#endif
     return OperatingMode::ThermalRunaway;
   }
   return handleSolderingButtons(buttons, cxt);

@@ -187,6 +187,15 @@ if [ ${#BUILD_LANGUAGES[@]} -gt 0 ] && [ ${#BUILD_MODELS[@]} -gt 0 ]; then
     checkLastCommand
 
     for model in "${BUILD_MODELS[@]}"; do
+        if [[ "$model" == HS01 ]]; then
+            if ! isInArray EN "${BUILD_LANGUAGES[@]}"; then
+                forceExit "HS01 supports only the English firmware"
+            fi
+            echo "Building firmware for HS01 in EN"
+            make -j"$(nproc)" model=HS01 firmware-EN "${OPTIONS[@]}" >/dev/null
+            checkLastCommand
+            continue
+        fi
         if isInArray "$model" "${DENSE_UI_SPLIT_MODELS[@]}"; then
             # The dense 128x32 layout fits every language on these models except the CJK ones (their fonts
             # push the image ~1K over the 45K limit), so those are built with the default layout instead.

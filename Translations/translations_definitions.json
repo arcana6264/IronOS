@@ -87,13 +87,13 @@
     {
       "id": "SleepingAdvancedString",
       "maxLen": 15,
-      "exclude": ["NO_SLEEP_MODE"],
+      "exclude": ["NO_SLEEP_MODE", "HS01_MINIMAL_UI"],
       "description": "The text shown to indicate the unit is in sleep mode when the advanced view is turned on."
     },
     {
       "id": "SleepingTipAdvancedString",
       "maxLen": 6,
-      "exclude": ["NO_SLEEP_MODE"],
+      "exclude": ["NO_SLEEP_MODE", "HS01_MINIMAL_UI"],
       "description": "The prefix text shown before tip temperature when the unit is sleeping with advanced view on."
     },
     {
@@ -106,6 +106,48 @@
       "default": "Too hot to\nstart profile",
       "include": ["PROFILE_SUPPORT"],
       "description": "Shown when profile mode is started while the device is too hot."
+    },
+    {
+      "id": "MinimalHeatAction",
+      "include": ["HS01_MINIMAL_UI"],
+      "smallFont": true,
+      "description": "Compact heat label on the HS-01 display."
+    },
+    {
+      "id": "MinimalMenuAction",
+      "include": ["HS01_MINIMAL_UI"],
+      "smallFont": true,
+      "description": "Compact menu label on the HS-01 display."
+    },
+    {
+      "id": "MinimalHotStatus",
+      "include": ["HS01_MINIMAL_UI"],
+      "smallFont": true,
+      "description": "Compact hot label on the HS-01 display."
+    },
+    {
+      "id": "MinimalNoTipStatus",
+      "include": ["HS01_MINIMAL_UI"],
+      "smallFont": true,
+      "description": "Compact no tip label on the HS-01 display."
+    },
+    {
+      "id": "MinimalSetpointLabel",
+      "include": ["HS01_MINIMAL_UI"],
+      "smallFont": true,
+      "description": "Compact set label on the HS-01 display."
+    },
+    {
+      "id": "MinimalBoostStatus",
+      "include": ["HS01_MINIMAL_UI"],
+      "smallFont": true,
+      "description": "Compact boost label on the HS-01 display."
+    },
+    {
+      "id": "MinimalLockStatus",
+      "include": ["HS01_MINIMAL_UI"],
+      "smallFont": true,
+      "description": "Compact lock label on the HS-01 display."
     }
   ],
   "characters": [
@@ -126,31 +168,37 @@
     },
     {
       "id": "SettingSlowChar",
+      "exclude": ["HS01_MINIMAL_UI"],
       "len": 1,
       "description": "Shown when a setting is set to a slow value i.e. animation speed"
     },
     {
       "id": "SettingMediumChar",
+      "exclude": ["HS01_MINIMAL_UI"],
       "len": 1,
       "description": "Shown when a setting is set to a medium value i.e. animation speed"
     },
     {
       "id": "SettingFastChar",
+      "exclude": ["HS01_MINIMAL_UI"],
       "len": 1,
       "description": "Shown when a setting is set to a fast value i.e. animation speed"
     },
     {
       "id": "SettingStartSolderingChar",
+      "exclude": ["HS01_MINIMAL_UI"],
       "len": 1,
       "description": "Shown when the auto start mode is set to go straight to soldering."
     },
     {
       "id": "SettingStartSleepChar",
+      "exclude": ["HS01_MINIMAL_UI"],
       "len": 1,
       "description": "Shown when the auto start mode is set to start in sleep mode."
     },
     {
       "id": "SettingStartSleepOffChar",
+      "exclude": ["HS01_MINIMAL_UI"],
       "len": 1,
       "description": "Shown when the auto start state is set to go to an off state, but on movement wake into soldering mode."
     },
@@ -195,6 +243,7 @@
     },
     {
       "id": "PowerSavingMenu",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 5,
       "maxLen2": 11,
       "description": "Settings to do with power saving, such as sleep mode, sleep temps, and shutdown modes."
@@ -426,6 +475,7 @@
     },
     {
       "id": "MotionSensitivity",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 6,
       "maxLen2": 13,
       "description": "Scale of how sensitive the device is to movement. Higher numbers == more sensitive. 0 == motion detection turned off."
@@ -434,24 +484,26 @@
       "id": "SleepTemperature",
       "maxLen": 4,
       "maxLen2": 9,
-      "exclude": ["NO_SLEEP_MODE"],
+      "exclude": ["HS01_MINIMAL_UI", "NO_SLEEP_MODE"],
       "description": "Temperature the device will drop down to while asleep. Typically around halfway between off and soldering temperature."
     },
     {
       "id": "SleepTimeout",
       "maxLen": 4,
       "maxLen2": 9,
-      "exclude": ["NO_SLEEP_MODE"],
+      "exclude": ["HS01_MINIMAL_UI", "NO_SLEEP_MODE"],
       "description": "How long of a period without movement / button-pressing is required before the device drops down to the sleep temperature."
     },
     {
       "id": "ShutdownTimeout",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 5,
       "maxLen2": 11,
       "description": "How long of a period without movement / button-pressing is required before the device turns off the tip heater completely and returns to the main idle screen."
     },
     {
       "id": "HallEffSensitivity",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 6,
       "maxLen2": 13,
       "include": ["HALL_SENSOR"],
@@ -459,6 +511,7 @@
     },
     {
       "id": "HallEffSleepTimeout",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 10,
       "maxLen2": 10,
       "include": ["HALL_SENSOR"],
@@ -479,12 +532,14 @@
     },
     {
       "id": "CooldownBlink",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 6,
       "maxLen2": 13,
       "description": "If the idle screen should blink the tip temperature for attention while the tip is over 50°C. Intended as a 'tip is still hot' warning."
     },
     {
       "id": "ScrollingSpeed",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 6,
       "maxLen2": 11,
       "description": "How fast the description text scrolls when hovering on a menu. Faster speeds may induce tearing, but allow reading the whole description faster."
@@ -503,12 +558,14 @@
     },
     {
       "id": "AnimSpeed",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 6,
       "maxLen2": 13,
       "description": "How fast should the menu animations loop, or if they should not loop at all."
     },
     {
       "id": "AnimLoop",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 6,
       "maxLen2": 13,
       "description": "Should the menu animations loop. Only visible if the animation speed is not set to \"Off\""
@@ -527,18 +584,21 @@
     },
     {
       "id": "LOGOTime",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 7,
       "maxLen2": 15,
       "description": "Sets the duration for the boot logo (s=seconds)."
     },
     {
       "id": "AdvancedIdle",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 6,
       "maxLen2": 13,
       "description": "Should the device show an 'advanced' view on the idle screen. The advanced view uses text to show more details than the typical icons."
     },
     {
       "id": "AdvancedSoldering",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 6,
       "maxLen2": 13,
       "description": "Should the device show an 'advanced' soldering view. This is a text-based view that shows more information at the cost of no nice graphics."
@@ -594,6 +654,7 @@
     },
     {
       "id": "LanguageSwitch",
+      "exclude": ["HS01_MINIMAL_UI"],
       "maxLen": 7,
       "maxLen2": 15,
       "description": "Changes the device language on multi-lingual builds."
@@ -617,6 +678,20 @@
       "maxLen2": 13,
       "include": ["STATUS_LED_SETTING"],
       "description": "Status LED mode: off, 1 = status, 2 = tip temperature, 3 = heater power."
+    },
+    {
+      "id": "DisplayDimTime",
+      "maxLen": 8,
+      "maxLen2": 15,
+      "include": ["HS01_MINIMAL_UI"],
+      "description": "Time for each automatic brightness step. A button press restores full brightness, and motion restores half brightness."
+    },
+    {
+      "id": "DisplayOffTime",
+      "maxLen": 8,
+      "maxLen2": 15,
+      "include": ["HS01_MINIMAL_UI"],
+      "description": "Additional idle time after reaching quarter brightness. If timed dimming is off, this starts after the last activity."
     }
   ]
 }

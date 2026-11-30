@@ -82,6 +82,10 @@ enum SettingsOptions {
   LEDMode                        = 57, // Status LED mode
   CalibrationOffset2             = 58, // Calibration offset for the second tip socket
   //
+#ifdef HS01_MINIMAL_UI
+  DisplayDimTime = SleepTime,
+  DisplayOffTime = ShutdownTime,
+#endif
   SettingsOptionsLength = 59, // End marker
 };
 

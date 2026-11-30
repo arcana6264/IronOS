@@ -1,6 +1,6 @@
 #include "ui_drawing.hpp"
 
-#ifdef OLED_128x32
+#if defined(OLED_128x32) && !defined(HS01_MINIMAL_UI)
 void ui_draw_soldering_detailed_sleep(TemperatureType_t tipTemp) {
 
   OLED::clearScreen();

@@ -118,6 +118,8 @@ enum class SettingsItemIndex : uint8_t {
   SolderingTipType,
   BuzzerEnabled,
   LEDMode,
+  DisplayDimTime,
+  DisplayOffTime,
   NUM_ITEMS,
 };
 
@@ -146,6 +148,13 @@ struct TranslationIndexTable {
   uint16_t SleepingTipAdvancedString;
   uint16_t DeviceFailedValidationWarning;
   uint16_t TooHotToStartProfileWarning;
+  uint16_t MinimalHeatAction;
+  uint16_t MinimalMenuAction;
+  uint16_t MinimalHotStatus;
+  uint16_t MinimalNoTipStatus;
+  uint16_t MinimalSetpointLabel;
+  uint16_t MinimalBoostStatus;
+  uint16_t MinimalLockStatus;
 
   uint16_t SettingRightChar;
   uint16_t SettingLeftChar;

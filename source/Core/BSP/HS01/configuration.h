@@ -1,5 +1,7 @@
 #ifndef CONFIGURATION_H_
 #define CONFIGURATION_H_
+
+#define HS01_MINIMAL_UI
 #include <stdint.h>
 /**
  * Configuration.h
@@ -33,22 +35,12 @@
  */
 #define COOLING_TEMP_BLINK 0 // 0: Disable 1: Enable
 
-/**
- * How many seconds/minutes we wait until going to sleep/shutdown.
- * Values 1-5 are x10 seconds, 6+ are (value - 5) minutes
- */
-#define SLEEP_TIME    10 // 5 minutes: the ball switch gives motion pulses only while the iron moves
-#define SHUTDOWN_TIME 10 // Minutes
+// Existing setting slots, used only for OLED inactivity on this build.
+#define SLEEP_TIME    6 // One minute per timed dimming step.
+#define SHUTDOWN_TIME 4 // Blank four minutes after reaching quarter brightness.
 
-/**
- * Auto start off for safety.
- * Possible values are:
- *  0 - none
- *  1 - Soldering Temperature
- *  2 - Sleep Temperature
- *  3 - Sleep Off Temperature
- */
-#define AUTO_START_MODE 0 // Default to none
+#define AUTO_START_MODE     1 // Heat to the configured soldering temperature.
+#define AUTO_START_MODE_MAX 1
 
 /**
  * Locking Mode
@@ -137,12 +129,12 @@
 #define MIN_BOOST_TEMP_F       480 // The min settable temp for boost mode °F
 
 #define OLED_128x32 1
+#define OLED_128x32_DENSE_UI 1 // Provide the compact 6x8 font for the minimal work screens.
 // Panel timings from the stock firmware; the generic values cause flicker on this panel
 #define OLED_CHARGE_PUMP 0x15
 #define OLED_PRECHARGE   0x22
 #define OLED_VCOMH       0x20
 #define OLED_INTERNAL_IREF
-#define OLED_TRANSITIONS_INSTANT // Bit-banged I2C is too slow for the slide animations
 // The CH224K negotiates PD on its own, so to IronOS this is a DC input (see Power.cpp)
 #define POW_DC             1
 #define DC_MIN_VOLTAGE_X10 75 // Same cut-off as the stock firmware; the 9 V PD level can read less than 9.0 V
@@ -166,8 +158,5 @@
 #define CANT_DIRECT_READ_SETTINGS       // Data flash is not memory mapped
 
 #define FILTER_DISPLAYED_TIP_TEMP 4 // Filtering for GUI display
-
-// Last 4K of the code flash; settings live in the data flash
-#define FLASH_LOGOADDR (188 * 1024)
 
 #endif /* CONFIGURATION_H_ */

@@ -76,15 +76,25 @@ def filter_translation(lang: dict, defs: dict, macros: frozenset):
 
         return False
 
+    minimal_ui = "HS01_MINIMAL_UI" in macros
     for category in ("menuOptions", "menuGroups", "menuValues"):
         for _, record in enumerate(defs[category]):
             if check_excluded(record):
-                lang[category][record["id"]]["displayText"] = ""
+                lang[category][record["id"]] = {"displayText": "", "description": ""}
+            elif minimal_ui and category == "menuOptions":
                 lang[category][record["id"]]["description"] = ""
 
     for _, record in enumerate(defs["messagesWarn"]):
         if check_excluded(record):
-            lang["messagesWarn"][record["id"]]["message"] = ""
+            lang["messagesWarn"][record["id"]] = {"message": ""}
+
+    if minimal_ui:
+        lang["messagesWarn"]["SettingsCalibrationWarning"]["message"] = "Tip & handle at\nroom temp?"
+        lang["messagesWarn"]["SettingsResetWarning"]["message"] = "Reset settings?\nA yes / B no"
+
+    for record in defs["characters"]:
+        if check_excluded(record):
+            lang["characters"][record["id"]] = ""
 
     return lang
 
@@ -289,7 +299,7 @@ def get_letter_counts(defs: dict, lang: dict, build_version: str) -> Dict:
     for mod in defs["messagesWarn"]:
         eid = mod["id"]
         msg = obj[eid]["message"]
-        if test_is_small_font(msg):
+        if mod.get("smallFont") or test_is_small_font(msg):
             small_font_messages.append(msg)
         else:
             big_font_messages.append(msg)
@@ -759,6 +769,9 @@ def get_tiny_font_symbols() -> List[str]:
     out: List[str] = []
     texts = [text for name, text in get_constants() if name.startswith("SmallSymbol")]
     texts.extend(get_power_source_list())
+    if "HS01_MINIMAL_UI" in BUILD_MACROS:
+        # Labels the HS-01 minimal work screens print in FontStyle::TINY
+        texts.extend(["Heat", "Menu", "Boost", "Lock"])
     for text in texts:
         for c in text:
             if c not in forced and c != "\n" and c not in out:
@@ -1422,7 +1435,7 @@ def get_translation_strings_and_indices_text(
         lang_data = lang["messagesWarn"][record["id"]]
         # Add to translations the menu text and the description
         encode_string_and_add(
-            lang_data["message"], "messagesWarn" + record["id"] + "Message"
+            lang_data["message"], "messagesWarn" + record["id"] + "Message", force_small_text=record.get("smallFont", False)
         )
 
     for index, record in enumerate(defs["characters"]):
@@ -1711,6 +1724,10 @@ def main() -> None:
         if args.macros
         else frozenset()
     )
+
+    if "HS01_MINIMAL_UI" in macros and args.languageCodes != ["EN"]:
+        logging.error("The HS-01 minimal firmware supports only the English single-language build.")
+        sys.exit(1)
 
     global DESCRIPTIONS_USE_SMALL_FONT
     # The Terminus fonts and the small-font menu descriptions that go with them
