@@ -103,6 +103,11 @@ bool sanitiseSettings() {
     systemSettings.length = (int)SettingsOptions::SettingsOptionsLength;
   }
 #ifdef HS01_MINIMAL_UI
+  // Migrate any stored battery mode to DC when the power menu is unavailable.
+  if (systemSettings.settingsValues[SettingsOptions::MinDCVoltageCells] != 0) {
+    systemSettings.settingsValues[SettingsOptions::MinDCVoltageCells] = 0;
+    dirty = true;
+  }
   // Keep devices that previously waited in a reduced-temperature mode from starting at full temperature.
   const auto autoStart = systemSettings.settingsValues[SettingsOptions::AutoStartMode];
   if (autoStart == autoStartMode_t::SLEEP || autoStart == autoStartMode_t::ZERO) {

@@ -261,7 +261,7 @@ const menuitem rootSettingsMenu[] {
    * // Language
    * Exit
    */
-#if defined(POW_DC) || defined(POW_QC) || defined(POW_PD)
+#if (defined(POW_DC) || defined(POW_QC) || defined(POW_PD)) && !defined(HS01_MINIMAL_UI)
   /* Power */
   {0, nullptr, displayPowerMenu, nullptr, SettingsOptions::SettingsOptionsLength, SettingsItemIndex::NUM_ITEMS, 0},
 #endif
@@ -523,7 +523,7 @@ const menuitem advancedMenu[] = {
 /* clang-format on */
 
 const menuitem *subSettingsMenus[]{
-#if defined(POW_DC) || defined(POW_QC) || defined(POW_PD) || POW_PD_EXT == 2
+#if (defined(POW_DC) || defined(POW_QC) || defined(POW_PD) || POW_PD_EXT == 2) && !defined(HS01_MINIMAL_UI)
     powerMenu,
 #endif
     solderingMenu,
